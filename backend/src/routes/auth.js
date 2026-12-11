@@ -1,6 +1,6 @@
 import { Router } from 'express'
 import User from '../models/user.js'
-import { signToken } from '../middlewares/protect.js'
+import { signToken } from '../utils/protect.js'
 
 export const authRouter = Router()
 

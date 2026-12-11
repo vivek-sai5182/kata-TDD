@@ -6,7 +6,7 @@ import jwt from 'jsonwebtoken'
 import dotenv from 'dotenv'
 import app from '../src/app.js'
 import User from '../src/models/user.js'
-import { protect } from '../src/middlewares/protect.js'
+import { protect } from '../src/utils/protect.js'
 
 dotenv.config()
 
