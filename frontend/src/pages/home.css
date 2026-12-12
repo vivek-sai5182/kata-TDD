@@ -1,0 +1,75 @@
+.user-home {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 24px 16px 48px;
+}
+
+.user-home-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.user-home-header h1 {
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+.user-home-error {
+    color: #dc2626;
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+}
+
+.user-home-message {
+    text-align: center;
+    color: #6b7280;
+    font-size: 1rem;
+    margin: 40px 0;
+}
+
+.user-home-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.user-home-pager {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 32px;
+}
+
+.user-home-pager button {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #111827;
+    background-color: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.user-home-pager button:hover:not(:disabled) {
+    background-color: #f3f4f6;
+}
+
+.user-home-pager button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.user-home-pager span {
+    font-size: 0.9rem;
+    color: #4b5563;
+}

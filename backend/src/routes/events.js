@@ -184,6 +184,7 @@ eventsRouter.post('/:id/add-seats', restrictTo('admin'), async (req, res) => {
 })
 
 // displaying upcoming events in home with upto 20 events per page.  
+// for user
 eventsRouter.get('/', async (req, res) => {
     try {
         const page = toPositiveInt(req.query.page, 1)
@@ -213,7 +214,72 @@ eventsRouter.get('/', async (req, res) => {
         return res.status(500).json({ message: 'Failed to fetch events' })
     }
 })
+// for admin
+eventsRouter.get('/admin', restrictTo('admin'), async (req, res) => {
+    try {
+        const status = req.query.status === 'completed' ? 'completed' : 'upcoming'
+        const page = toPositiveInt(req.query.page, 1)
+        const limit = Math.min(toPositiveInt(req.query.limit, DEFAULT_LIMIT), MAX_LIMIT)
 
+        const now = new Date()
+        const upcoming = status === 'upcoming'
+
+        const filter = { dateTime: upcoming ? { $gt: now } : { $lte: now } }
+        const sort = { dateTime: upcoming ? 1 : -1, _id: upcoming ? 1 : -1 }
+
+        const [events, total] = await Promise.all([
+            Event.find(filter)
+                .sort(sort)
+                .skip((page - 1) * limit)
+                .limit(limit)
+                .lean(),
+            Event.countDocuments(filter),
+        ])
+
+        return res.status(200).json({
+            status: 'success',
+            listStatus: status,
+            page,
+            limit,
+            total,
+            totalPages: Math.ceil(total / limit),
+            events,
+        })
+    } catch (err) {
+        return res.status(500).json({ message: 'Failed to fetch events' })
+    }
+})
+//to display event details as a page in frontend(only for loggedin users)
+eventsRouter.get('/by-code/:eventCode', async (req, res) => {
+    try {
+        const code = req.params.eventCode.trim().toUpperCase()
+        const event = await Event.findOne({ eventCode: code }).lean()
+
+        if (!event) {
+            return res.status(404).json({ message: 'Event not found' })
+        }
+
+        const myBookings = await Booking.find({
+            user: req.user._id,
+            event: event._id,
+            status: 'confirmed',
+        })
+            .sort({ bookedAt: 1, _id: 1 })
+            .select('_id tickets bookedAt')
+            .lean()
+
+        const myTickets = myBookings.reduce((sum, b) => sum + b.tickets, 0)
+
+        return res.status(200).json({
+            status: 'success',
+            event,
+            myBookings,
+            myTickets,
+        })
+    } catch (err) {
+        return res.status(500).json({ message: 'Failed to fetch event' })
+    }
+})
 //Booking events from user side.
 eventsRouter.post('/:id/book', async (req, res) => {
     try {
