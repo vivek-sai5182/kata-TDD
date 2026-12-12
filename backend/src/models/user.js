@@ -23,7 +23,7 @@ const userSchema = new mongoose.Schema(
         password: {
             type: String,
             required: [true, 'Password is required'],
-            select: false, // never returned by default queries
+            select: false,
         },
     }
 )

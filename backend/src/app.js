@@ -1,9 +1,9 @@
 import express from 'express';
 import cors from 'cors';
-import { authRouter } from './routes/auth';
-import { eventsRouter } from './routes/events';
-import { protect } from './utils/protect';
-import { bookingsRouter } from './routes/bookings';
+import { authRouter } from './routes/auth.js';
+import { eventsRouter } from './routes/events.js';
+import { protect } from './utils/protect.js';
+import { bookingsRouter } from './routes/bookings.js';
 
 const app = express();
 
