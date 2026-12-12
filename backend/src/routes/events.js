@@ -1,7 +1,8 @@
 import { Router } from 'express'
 import Event from '../models/event.js'
+import Booking from '../models/booking.js'
 import mongoose from 'mongoose'
-import { protect, restrictTo } from '../utils/protect.js'
+import { restrictTo } from '../utils/protect.js'
 
 export const eventsRouter = Router()
 
@@ -39,7 +40,26 @@ const findEventWithCode = async (id, eventCode) => {
     return { event }
 }
 
-//admin routes: create, edit and delete an event
+// function to give a reason why booking failed
+const rejectBooking = async (res, eventId, now) => {
+    const event = await Event.findById(eventId).lean()
+
+    if (!event) {
+        return res.status(404).json({ message: 'Event not found' })
+    }
+    if (event.dateTime <= now) {
+        return res.status(400).json({ message: 'This event has already started and cannot be booked' })
+    }
+    if (event.seatsAvailable === 0) {
+        return res.status(400).json({ message: 'This event is sold out', seatsAvailable: 0 })
+    }
+    return res.status(400).json({
+        message: `Only ${event.seatsAvailable} seat(s) left`,
+        seatsAvailable: event.seatsAvailable,
+    })
+}
+
+//admin routes: create, edit and delete an event and adding seats.
 eventsRouter.post('/',restrictTo('admin'), async (req, res) => {
     try {
         const fields = pickEventFields(req.body)
@@ -104,23 +124,67 @@ eventsRouter.put('/:id',restrictTo('admin'), async (req, res) => {
         return res.status(500).json({ message: 'Failed to update event' })
     }
 })
-eventsRouter.delete('/:id',restrictTo('admin'), async (req, res) => {
+eventsRouter.delete('/:id', restrictTo('admin'), async (req, res) => {
     try {
         const { event, error } = await findEventWithCode(req.params.id, req.query.eventCode)
         if (error) {
             return res.status(error.status).json({ message: error.message })
         }
 
+        const removed = await Booking.deleteMany({ event: event._id })
         await event.deleteOne()
 
-        return res.status(200).json({ status: 'success', message: 'Event deleted' })
+        return res.status(200).json({
+            status: 'success',
+            message: 'Event deleted',
+            bookingsRemoved: removed.deletedCount,
+        })
     } catch (err) {
         return res.status(500).json({ message: 'Failed to delete event' })
     }
 })
 
+eventsRouter.post('/:id/add-seats', restrictTo('admin'), async (req, res) => {
+    try {
+        const { id } = req.params
+        const { seats, eventCode } = req.body
+
+        if (!mongoose.isValidObjectId(id)) {
+            return res.status(400).json({ message: 'Invalid event id' })
+        }
+        if (!Number.isInteger(seats) || seats < 1) {
+            return res.status(400).json({ message: 'Seats must be a whole number of at least 1' })
+        }
+
+        const { event, error } = await findEventWithCode(id, eventCode)
+        if (error) {
+            return res.status(error.status).json({ message: error.message })
+        }
+
+        // Adding seats to an event that has already started makes no sense
+        if (event.dateTime <= new Date()) {
+            return res.status(400).json({ message: 'Seats cannot be added to an event that has already started' })
+        }
+
+        // Atomic increment, so concurrent admin requests can't overwrite each other
+        const updated = await Event.findByIdAndUpdate(
+            event._id,
+            { $inc: { seatsAvailable: seats } },
+            { new: true }
+        ).lean()
+
+        return res.status(200).json({
+            status: 'success',
+            message: `${seats} seat(s) added`,
+            seatsAvailable: updated.seatsAvailable,
+        })
+    } catch (err) {
+        return res.status(500).json({ message: 'Failed to add seats' })
+    }
+})
+
 // displaying upcoming events in home with upto 20 events per page.  
-eventsRouter.get('/', protect, async (req, res) => {
+eventsRouter.get('/', async (req, res) => {
     try {
         const page = toPositiveInt(req.query.page, 1)
         const limit = Math.min(toPositiveInt(req.query.limit, DEFAULT_LIMIT), MAX_LIMIT)
@@ -149,3 +213,58 @@ eventsRouter.get('/', protect, async (req, res) => {
         return res.status(500).json({ message: 'Failed to fetch events' })
     }
 })
+
+//Booking events from user side.
+eventsRouter.post('/:id/book', async (req, res) => {
+    try {
+        const { id } = req.params
+        const { tickets } = req.body
+
+        if (!mongoose.isValidObjectId(id)) {
+            return res.status(400).json({ message: 'Invalid event id' })
+        }
+        if (!Number.isInteger(tickets) || tickets < 1) {
+            return res.status(400).json({ message: 'Tickets must be a whole number of at least 1' })
+        }
+
+        const now = new Date()
+
+        // One atomic step: a seat is booked only if it is unclaimed, so no 2 persons can take same seat. 
+        const event = await Event.findOneAndUpdate(
+            { _id: id, dateTime: { $gt: now }, seatsAvailable: { $gte: tickets } },
+            { $inc: { seatsAvailable: -tickets } },
+            { new: true }
+        )
+
+        if (!event) {
+            return await rejectBooking(res, id, now)
+        }
+
+        try {
+            const booking = await Booking.create({
+                user: req.user._id,
+                event: event._id,
+                tickets,
+                totalPrice: event.ticketPrice * tickets,
+                bookedAt: now,
+            })
+
+            return res.status(201).json({
+                status: 'success',
+                booking,
+                seatsAvailable: event.seatsAvailable,
+            })
+        } catch (err) {
+            // if booking didnt happen seats are updated back.
+            await Event.updateOne({ _id: event._id }, { $inc: { seatsAvailable: tickets } })
+            throw err
+        }
+    } catch (err) {
+        if (err.name === 'ValidationError') {
+            const message = Object.values(err.errors).map((e) => e.message).join(', ')
+            return res.status(400).json({ message })
+        }
+        return res.status(500).json({ message: 'Booking failed' })
+    }
+})
+

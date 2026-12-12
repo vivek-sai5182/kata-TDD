@@ -151,7 +151,7 @@ describe('POST /api/events', () => {
             .send(validEvent({ category: 'Poetry Slam' }))
 
         expect(res.status).toBe(201)
-        expect(res.body.event.category).toBe('poetry slam') // lowercased on save
+        expect(res.body.event.category).toBe('poetry slam') 
     })
 
     it('returns 400 when name is missing', async () => {
