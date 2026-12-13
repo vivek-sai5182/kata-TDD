@@ -1,6 +1,6 @@
 // src/components/EventCard.jsx
 import { Link } from 'react-router-dom'
-import '../styles/eventCard.css'
+import './eventCard.css'
 
 const formatDateTime = (value) =>
     new Date(value).toLocaleString('en-IN', {
