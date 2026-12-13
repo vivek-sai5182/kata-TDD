@@ -3,6 +3,7 @@ import Event from '../models/event.js'
 import Booking from '../models/booking.js'
 import mongoose from 'mongoose'
 import { restrictTo } from '../utils/protect.js'
+import { broadcast, broadcastSeats } from '../utils/seatStream.js'
 
 export const eventsRouter = Router()
 
@@ -11,7 +12,23 @@ const DEFAULT_LIMIT = 20
 const MAX_LIMIT = 25
 
 // helper functions
-
+const escapeRegex = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+const readText = (value) => {
+    if (value === undefined) return undefined
+    if (typeof value !== 'string') return null
+    const trimmed = value.trim()
+    return trimmed === '' ? undefined : trimmed
+}
+const readPrice = (value) => {
+    if (value === undefined || value === '') return undefined
+    const n = Number(value)
+    return Number.isFinite(n) && n >= 0 ? n : NaN
+}
+const readDate = (value) => {
+    if (value === undefined || value === '') return undefined
+    const d = new Date(value)
+    return Number.isNaN(d.getTime()) ? NaN : d
+}
 const pickEventFields = (body) => {
     const { name, venue, category, dateTime, ticketPrice, seatsAvailable } = body
     return { name, venue, category, dateTime, ticketPrice, seatsAvailable }
@@ -133,7 +150,7 @@ eventsRouter.delete('/:id', restrictTo('admin'), async (req, res) => {
 
         const removed = await Booking.deleteMany({ event: event._id })
         await event.deleteOne()
-
+        broadcast(event.eventCode, 'deleted', {})
         return res.status(200).json({
             status: 'success',
             message: 'Event deleted',
@@ -172,7 +189,7 @@ eventsRouter.post('/:id/add-seats', restrictTo('admin'), async (req, res) => {
             { $inc: { seatsAvailable: seats } },
             { new: true }
         ).lean()
-
+        broadcastSeats(updated.eventCode, updated.seatsAvailable)
         return res.status(200).json({
             status: 'success',
             message: `${seats} seat(s) added`,
@@ -280,6 +297,76 @@ eventsRouter.get('/by-code/:eventCode', async (req, res) => {
         return res.status(500).json({ message: 'Failed to fetch event' })
     }
 })
+// searching events based on attributes for user
+eventsRouter.get('/search', async (req, res) => {
+    try {
+        const name = readText(req.query.name)
+        const venue = readText(req.query.venue)
+        const category = readText(req.query.category)
+        const dateFrom = readDate(req.query.dateFrom)
+        const dateTo = readDate(req.query.dateTo)
+        const minPrice = readPrice(req.query.minPrice)
+        const maxPrice = readPrice(req.query.maxPrice)
+
+        if ([name, venue, category].includes(null)) {
+            return res.status(400).json({ message: 'Search filters must be single text values' })
+        }
+        if (Number.isNaN(dateFrom) || Number.isNaN(dateTo)) {
+            return res.status(400).json({ message: 'dateFrom and dateTo must be valid dates' })
+        }
+        if (Number.isNaN(minPrice) || Number.isNaN(maxPrice)) {
+            return res.status(400).json({ message: 'minPrice and maxPrice must be numbers of 0 or more' })
+        }
+        if (dateFrom && dateTo && dateFrom > dateTo) {
+            return res.status(400).json({ message: 'dateFrom must be before dateTo' })
+        }
+        if (minPrice !== undefined && maxPrice !== undefined && minPrice > maxPrice) {
+            return res.status(400).json({ message: 'minPrice must be less than or equal to maxPrice' })
+        }
+
+        const page = toPositiveInt(req.query.page, 1)
+        const limit = Math.min(toPositiveInt(req.query.limit, DEFAULT_LIMIT), MAX_LIMIT)
+
+        const now = new Date()
+
+        const dateRange = { $gt: now }
+        if (dateFrom) dateRange.$gte = dateFrom
+        if (dateTo) dateRange.$lte = dateTo
+
+        const filter = { dateTime: dateRange }
+
+        if (name) filter.name = { $regex: escapeRegex(name), $options: 'i' }
+        if (venue) filter.venue = { $regex: escapeRegex(venue), $options: 'i' }
+
+        if (category) filter.category = category.toLowerCase()
+
+        if (minPrice !== undefined || maxPrice !== undefined) {
+            filter.ticketPrice = {}
+            if (minPrice !== undefined) filter.ticketPrice.$gte = minPrice
+            if (maxPrice !== undefined) filter.ticketPrice.$lte = maxPrice
+        }
+
+        const [events, total] = await Promise.all([
+            Event.find(filter)
+                .sort({ dateTime: 1, _id: 1 })
+                .skip((page - 1) * limit)
+                .limit(limit)
+                .lean(),
+            Event.countDocuments(filter),
+        ])
+
+        return res.status(200).json({
+            status: 'success',
+            page,
+            limit,
+            total,
+            totalPages: Math.ceil(total / limit),
+            events,
+        })
+    } catch (err) {
+        return res.status(500).json({ message: 'Search failed' })
+    }
+})
 //Booking events from user side.
 eventsRouter.post('/:id/book', async (req, res) => {
     try {
@@ -314,7 +401,7 @@ eventsRouter.post('/:id/book', async (req, res) => {
                 totalPrice: event.ticketPrice * tickets,
                 bookedAt: now,
             })
-
+            broadcastSeats(event.eventCode, event.seatsAvailable)
             return res.status(201).json({
                 status: 'success',
                 booking,

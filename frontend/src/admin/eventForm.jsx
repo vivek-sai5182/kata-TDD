@@ -1,8 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import axios from 'axios'
-import '../styles/adminEventPage.css'
-import '../styles/adminEditPage.css'
+import './eventForm.css'
 
 const API_BASE = 'http://localhost:5000/api'
 

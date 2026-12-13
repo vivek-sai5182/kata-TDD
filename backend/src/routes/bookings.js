@@ -2,7 +2,7 @@ import { Router } from 'express'
 import mongoose from 'mongoose'
 import Event from '../models/event.js'
 import Booking from '../models/booking.js'
-
+import { broadcast, broadcastSeats } from '../utils/seatStream.js'
 export const bookingsRouter = Router()
 
 // Returns the logged-in user's bookings, latest first
@@ -88,6 +88,7 @@ bookingsRouter.post('/:id/cancel', async (req, res) => {
         }
 
         const after = await Event.findById(booking.event).lean()
+        broadcastSeats(after.eventCode, after.seatsAvailable)
 
         return res.status(200).json({
             status: 'success',

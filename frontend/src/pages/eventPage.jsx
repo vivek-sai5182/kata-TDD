@@ -74,6 +74,24 @@ export default function EventPage() {
             ignore = true
         }
     }, [eventCode])
+    useEffect(() => {
+        if (!eventCode) return
+
+        const token = encodeURIComponent(localStorage.getItem('token'))
+        const source = new EventSource(`${API_BASE}/events/${eventCode}/stream?token=${token}`)
+
+        source.addEventListener('seats', (e) => {
+            const { seatsAvailable } = JSON.parse(e.data)
+            setData((prev) => (prev ? { ...prev, event: { ...prev.event, seatsAvailable } } : prev))
+        })
+
+        source.addEventListener('deleted', () => {
+            setStatus('notFound')
+            source.close()
+        })
+
+        return () => source.close()
+    }, [eventCode]) 
 
     const refresh = async () => {
         try {

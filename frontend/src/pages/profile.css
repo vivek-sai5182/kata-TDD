@@ -1,0 +1,70 @@
+.profile-details,
+.profile-bookings {
+    margin-bottom: 32px;
+}
+
+.profile-details h2,
+.profile-bookings h2 {
+    margin: 0 0 12px;
+    font-size: 20px;
+    color: #0f172a;
+}
+
+.profile-details {
+    max-width: 480px;
+    padding: 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.profile-details dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 8px 16px;
+    margin: 0;
+}
+
+.profile-details dt {
+    font-size: 14px;
+    color: #64748b;
+}
+
+.profile-details dd {
+    margin: 0;
+    color: #0f172a;
+    word-break: break-word;
+}
+.profile-logout-btn {
+    margin-top: 20px;
+    padding: 10px 18px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #ffffff;
+    background-color: #dc2626;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.profile-logout-btn:hover {
+    background-color: #b91c1c;
+}
+.profile-bookings .user-home-grid > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.profile-bookings p {
+    margin: 0;
+    font-size: 14px;
+    color: #475569;
+}
+
+@media (max-width: 480px) {
+    .profile-details dl {
+        grid-template-columns: 1fr;
+    }
+}

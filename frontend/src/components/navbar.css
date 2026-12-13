@@ -1,0 +1,88 @@
+.app-shell {
+    min-height: 100vh;
+}
+
+.app-shell.with-nav {
+    display: flex;
+}
+
+.app-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.navbar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 220px;
+    height: 100vh;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    padding: 20px 12px;
+    background: #0f172a;
+    color: #e2e8f0;
+}
+
+.navbar-title {
+    margin: 0 0 16px 8px;
+    font-size: 18px;
+}
+
+.navbar-link {
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: #cbd5e1;
+    text-decoration: none;
+}
+
+.navbar-link:hover {
+    background: #1e293b;
+    color: #fff;
+}
+
+.navbar-link.active {
+    background: #4f46e5;
+    color: #fff;
+}
+
+.navbar-logout {
+    margin-top: auto;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 8px;
+    background: #334155;
+    color: #fff;
+    text-align: left;
+    cursor: pointer;
+}
+
+.navbar-logout:hover {
+    background: #475569;
+}
+
+@media (max-width: 768px) {
+    .app-shell.with-nav {
+        flex-direction: column;
+    }
+
+    .navbar {
+        position: static;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        width: 100%;
+        height: auto;
+        padding: 12px 16px;
+    }
+
+    .navbar-title {
+        margin: 0 12px 0 0;
+    }
+
+    .navbar-logout {
+        margin: 0 0 0 auto;
+    }
+}

@@ -32,7 +32,27 @@
     color: #ffffff;
     cursor: pointer;
 }
+.admin-home-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
 
+.admin-home-logout {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #dc2626;
+    background-color: #ffffff;
+    border: 1px solid #fecaca;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.admin-home-logout:hover {
+    background-color: #fef2f2;
+}
 .admin-home-pager button:disabled {
     opacity: 0.5;
     cursor: default;

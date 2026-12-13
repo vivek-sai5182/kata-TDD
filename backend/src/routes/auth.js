@@ -1,6 +1,6 @@
 import { Router } from 'express'
 import User from '../models/user.js'
-import { signToken } from '../utils/protect.js'
+import { signToken,protect } from '../utils/protect.js'
 
 export const authRouter = Router()
 
@@ -72,4 +72,11 @@ authRouter.post('/login', async (req, res) => {
     } catch (err) {
         return res.status(500).json({ message: 'Login failed' })
     }
+})
+// to get the details of logged in user.
+authRouter.get('/me', protect, (req, res) => {
+    return res.status(200).json({
+        status: 'success',
+        user: toPublicUser(req.user),
+    })
 })

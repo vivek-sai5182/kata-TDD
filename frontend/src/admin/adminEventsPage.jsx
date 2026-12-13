@@ -147,7 +147,11 @@ export default function AdminEventPage() {
                 {isCompleted ? (
                     <span className="admin-event-link admin-event-link-disabled">Edit event</span>
                 ) : (
-                    <Link to={`/admin/events/${event.eventCode}/edit`} className="admin-event-link">
+                    <Link
+                        to={`/admin/events/${event.eventCode}/edit`}
+                        state={{ event }}
+                        className="admin-event-link"
+                    >
                         Edit event
                     </Link>
                 )}
