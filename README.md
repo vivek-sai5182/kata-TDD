@@ -158,6 +158,60 @@ The **Event Ticket Booking System** is a full-stack web application built with *
    ```bash
    git clone https://github.com/vivek-sai5182/kata-TDD.git
    cd kata-TDD
+   ```
+
+2. **Backend Setup (`backend/`):**
+   ```bash
+   cd backend
+   npm install
+   ```
+   Create a `.env` file inside `backend/`:
+   ```env
+   PORT=5000
+   MONGO_URI=mongodb://127.0.0.1:27017/event_booking
+   MONGO_URI_TEST=mongodb://127.0.0.1:27017/event_booking_test
+   JWT_SECRET=your_super_secret_jwt_key
+   JWT_EXPIRES_IN=7d
+   ```
+   Start the backend server:
+   ```bash
+   npm start
+   ```
+
+3. **Frontend Setup (`frontend/`):**
+   ```bash
+   cd ../frontend
+   npm install
+   npm start
+   ```
+   The React app will run at `http://localhost:3000`.
+
+---
+
+## Test Report
+
+Automated tests cover both the backend REST API (Jest + Supertest) and the frontend React components (Jest + React Testing Library), including atomic concurrency/race-condition tests for simultaneous ticket bookings and cancellations.
+
+### Running Tests & Generating the Report
+```bash
+# Run backend tests
+cd backend && npm test
+
+# Run frontend tests
+cd frontend && npm test -- --watchAll=false
+
+# Run full suite and export JSON report to reports/test-reports.json
+node reports/run-tests.js
+```
+
+### Summary of Test Suites (`reports/test-reports.json`)
+
+| Layer | Test Suites | Coverage Areas |
+| :--- | :--- | :--- |
+| **Backend (`backend/tests/`)** | Auth, Events, Bookings, Concurrency / Race Conditions, Utilities | Registration/login validation, JWT & admin role guards, event CRUD, search filters, atomic seat deduction, partial cancellation, SSE stream events |
+| **Frontend (`frontend/src/__tests__/`)** | `home`, `search`, `profile`, `adminHome`, `adminEventPage`, `eventForm` | Role routing, pagination, search query construction, booking & oldest-first cancellation modals, admin lifecycle controls, form validation |
+
+*(Full machine-readable execution results are saved in [`reports/test-reports.json`](./reports/test-reports.json).)*
 
 ## Application Screenshots
 
