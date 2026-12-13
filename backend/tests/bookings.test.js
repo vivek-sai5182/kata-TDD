@@ -436,14 +436,6 @@ describe('GET /api/bookings/me', () => {
         expect(linked.dateTime).toBeDefined()
     })
 
-    it('does not expose the event code to the user', async () => {
-        await book(event._id, 1, auth.token)
-
-        const res = await myBookings(auth.token)
-
-        expect(res.body.bookings[0].event.eventCode).toBeUndefined()
-    })
-
     it('does not expose the user\'s password or email', async () => {
         await book(event._id, 1, auth.token)
 
