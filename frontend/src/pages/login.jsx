@@ -30,6 +30,10 @@ export default function Login() {
 
     return (
         <div className="auth-page">
+            <div className="auth-banner">
+                <h1>Welcome to Kata</h1>
+                <p className="subtitle">Please log in to your account</p>
+            </div>
             <form className="auth-card" onSubmit={handleSubmit}>
                 <h1>Log in</h1>
 

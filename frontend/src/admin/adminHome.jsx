@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useNavigate,Link } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import axios from 'axios'
 import EventCard from '../components/eventCard'
 import './adminHome.css'
@@ -7,7 +7,7 @@ import './adminHome.css'
 const API_BASE = 'http://localhost:5000/api'
 
 export default function AdminHome() {
-    const navigate = useNavigate()
+    // const navigate = useNavigate()
     const [listStatus, setListStatus] = useState('upcoming')
     const [page, setPage] = useState(1)
     const [events, setEvents] = useState([])

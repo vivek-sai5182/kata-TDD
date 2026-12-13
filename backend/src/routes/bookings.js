@@ -10,7 +10,7 @@ bookingsRouter.get('/me', async (req, res) => {
     try {
         const bookings = await Booking.find({ user: req.user._id })
             .sort({ bookedAt: -1, _id: -1 }) // latest first, _id breaks ties
-            .populate('event', 'name venue category dateTime ticketPrice')
+            .populate('event', 'name venue category dateTime ticketPrice eventCode')
             .lean()
 
         return res.status(200).json({

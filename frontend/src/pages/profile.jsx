@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import {useNavigate, usNavigate} from 'react-router-dom'
+// import {useNavigate} from 'react-router-dom'
 import axios from 'axios'
 import EventCard from '../components/eventCard'
 import './profile.css'
@@ -11,7 +11,7 @@ const authHeaders = () => ({
 })
 
 export default function Profile() {
-    const navigate = useNavigate()
+    // const navigate = useNavigate()
     const [user, setUser] = useState(null)
     const [bookings, setBookings] = useState([])
     const [loading, setLoading] = useState(true)

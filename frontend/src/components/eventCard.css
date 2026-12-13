@@ -1,43 +1,96 @@
 .event-card {
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
-    padding: 1.25rem;
-    background: #ffffff;
-    border: 1px solid #e7e5e4;
-    border-radius: 8px;
-    color: inherit;
+    gap: 10px;
+    padding: 20px;
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 16px;
+    background: var(--surface, #ffffff);
+    color: var(--ink, #0f172a);
     text-decoration: none;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 16px rgba(15, 23, 42, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
-.event-card:hover {
-    border-color: #a8a29e;
+a.event-card:hover,
+button.event-card:hover {
+    transform: translateY(-3px);
+    border-color: #c7d2fe;
+    box-shadow: 0 12px 30px rgba(79, 70, 229, 0.15);
+}
+
+button.event-card {
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.event-card-completed {
+    opacity: 0.7;
+}
+
+.event-card-static {
+    cursor: default;
 }
 
 .event-card-name {
     margin: 0;
-    font-size: 1.1rem;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.event-card-date {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent, #4f46e5);
 }
 
 .event-card-venue {
     margin: 0;
-    font-size: 0.9rem;
-    color: #57534e;
+    font-size: 14px;
+    color: var(--muted, #64748b);
 }
 
 .event-card-footer {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     margin-top: auto;
-    font-size: 0.9rem;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border, #e2e8f0);
 }
 
 .event-card-category {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft, #eef2ff);
+    color: var(--accent, #4f46e5);
+    font-size: 12px;
+    font-weight: 600;
     text-transform: capitalize;
-    color: #57534e;
 }
 
 .event-card-price {
-    font-weight: 600;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.event-card:focus-visible {
+    outline: 3px solid #a5b4fc;
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .event-card {
+        transition: none;
+    }
+
+    a.event-card:hover,
+    button.event-card:hover {
+        transform: none;
+    }
 }

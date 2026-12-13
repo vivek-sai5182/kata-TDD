@@ -62,7 +62,53 @@
 .navbar-logout:hover {
     background: #475569;
 }
+.logout-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 23, 42, 0.5);
+}
 
+.logout-popup {
+    width: min(320px, 90vw);
+    padding: 20px;
+    border-radius: 12px;
+    background: #fff;
+    color: #0f172a;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.logout-popup h3 {
+    margin: 0 0 16px;
+    font-size: 18px;
+}
+
+.logout-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.logout-actions button {
+    padding: 8px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.logout-cancel {
+    background: #fff;
+    color: #0f172a;
+}
+
+.logout-confirm {
+    background: #dc2626;
+    border-color: #dc2626;
+    color: #fff;
+}
 @media (max-width: 768px) {
     .app-shell.with-nav {
         flex-direction: column;

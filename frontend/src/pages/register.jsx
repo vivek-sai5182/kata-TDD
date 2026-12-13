@@ -30,6 +30,10 @@ export default function Register() {
 
     return (
         <div className="auth-page">
+            <div className="auth-banner">
+                <h1>Welcome to Kata</h1>
+                <p className='subtitle'>Please Create an account to start.</p>
+            </div>
             <form className="auth-card" onSubmit={handleSubmit}>
                 <h1>Create account</h1>
 
