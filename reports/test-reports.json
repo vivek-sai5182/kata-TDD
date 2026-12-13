@@ -1,0 +1,1048 @@
+{
+  "generatedAt": "2026-12-13T06:20:14.580Z",
+  "backend": {
+    "folder": "backend/tests",
+    "testFiles": 4,
+    "testCases": 141,
+    "passed": 141,
+    "failed": 0,
+    "skipped": 0,
+    "filesWithErrors": 0,
+    "files": [
+      {
+        "file": "tests/auth.test.js",
+        "status": "passed",
+        "durationMs": 6152,
+        "exitCode": 0,
+        "testCases": 36,
+        "passed": 36,
+        "failed": 0,
+        "skipped": 0,
+        "tests": [
+          {
+            "name": "POST /api/auth/register creates a user and returns 201 with status, token, user and redirectTo",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/auth/register never includes the password in the response",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/auth/register stores the password hashed, not in plain text",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/auth/register defaults userRole to \"user\"",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/auth/register ignores a userRole sent in the body, so a client cannot register as admin",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/auth/register returns a token whose payload contains the user id and role",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/auth/register returns 400 when username is missing",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/auth/register returns 400 when email is missing",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/auth/register returns 400 when password is missing",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/auth/register returns 400 when the body is empty",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/auth/register returns 409 when a different person registers with an email that is already taken",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/auth/register does not create a second user when the email is taken",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/auth/register treats emails that differ only in letter case as the same account",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/auth/register does not overwrite the first user when a duplicate registration is attempted",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/auth/login returns 200 with status, token, user and redirectTo for correct credentials",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/auth/login returns a token that verifies and contains the user id and role",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/auth/login never includes the password in the response",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/auth/login accepts the email in a different letter case",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/auth/login ignores surrounding spaces in the email",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/auth/login returns 401 for a wrong password",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/auth/login returns 401 for a password that differs only in letter case",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/auth/login returns 401 for an email that has no account, and suggests registering",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/auth/login gives the same message for an unknown email as for a wrong password",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/auth/login returns 400 when email is missing",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/auth/login returns 400 when password is missing",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/auth/login returns 400 when the body is empty",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/auth/login still logs in after a failed attempt",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "protect middleware returns 401 when no Authorization header is sent",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "protect middleware returns 401 when the scheme is not Bearer",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "protect middleware returns 401 when the Bearer token is missing",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "protect middleware returns 401 for a malformed token",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "protect middleware returns 401 for a token signed with the wrong secret",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "protect middleware returns 401 for an expired token",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "protect middleware returns 401 when the token belongs to a user that no longer exists",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "protect middleware lets a request through with a valid token and attaches the user",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "protect middleware does not let a token issued for one user act as another",
+            "status": "passed",
+            "error": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "file": "tests/bookings.test.js",
+        "status": "passed",
+        "durationMs": 8749,
+        "exitCode": 0,
+        "testCases": 53,
+        "passed": 53,
+        "failed": 0,
+        "skipped": 0,
+        "tests": [
+          {
+            "name": "POST /api/events/:id/book authentication returns 401 when no token is sent",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/events/:id/book authentication returns 401 for a forged token and does not touch the seats",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/events/:id/book input validation returns 400 for an event id that is not a valid ObjectId",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/events/:id/book input validation returns 400 when tickets is missing",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/events/:id/book input validation returns 400 for zero tickets",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/events/:id/book input validation returns 400 for negative tickets",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/events/:id/book input validation returns 400 for a fractional ticket count",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/events/:id/book input validation returns 400 when tickets is sent as a string",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/events/:id/book input validation returns 400 when tickets is an array or object",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/events/:id/book event checks returns 404 for an event that does not exist",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/events/:id/book event checks returns 400 for an event that has already started",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/events/:id/book event checks returns 400 for an event whose start time has just passed",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/events/:id/book event checks returns 400 when the event is sold out",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/events/:id/book successful booking returns 201 with the booking and the new seat count",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/events/:id/book successful booking reduces seatsAvailable by exactly the tickets booked",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/events/:id/book successful booking stores the booking with user, event, tickets, total price and status",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/events/:id/book successful booking stores bookedAt as a Date close to the current time",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/events/:id/book successful booking uses the ticket price at the time of booking for totalPrice",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/events/:id/book successful booking allows booking every remaining seat",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/events/:id/book successful booking records a free event as a zero-priced booking",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/events/:id/book successful booking lets the same user book the same event more than once",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/events/:id/book successful booking ignores totalPrice, status and user sent by the client",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/events/:id/book over-booking returns 400 when tickets exceed the seats left",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/events/:id/book over-booking leaves seatsAvailable unchanged when a booking is rejected",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/events/:id/book over-booking stores no booking when a request is rejected",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/events/:id/book over-booking rejects a second booking that would exceed what remains",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/events/:id/book race conditions lets only one of two users take the last seat",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/events/:id/book race conditions never sells more seats than exist when many users book at once",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/events/:id/book race conditions keeps booked tickets plus remaining seats equal to the original total",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "GET /api/bookings/me returns 401 when no token is sent",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "GET /api/bookings/me returns 401 for a forged token",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "GET /api/bookings/me returns an empty list with total 0 when the user has no bookings",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "GET /api/bookings/me returns only the logged-in user's bookings",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "GET /api/bookings/me does not show another user's bookings even for the same event",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "GET /api/bookings/me lists the latest booking first",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "GET /api/bookings/me shows cancelled bookings with their status",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "GET /api/bookings/me includes the event name, venue, category and date",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "GET /api/bookings/me does not expose the user's password or email",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "partial cancellation cancels some tickets and keeps the booking confirmed with fewer tickets",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "partial cancellation reduces totalPrice in line with the remaining tickets",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "partial cancellation returns exactly the cancelled tickets to seatsAvailable",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "partial cancellation marks the booking cancelled when every ticket is cancelled",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "partial cancellation rejects cancelling more tickets than the booking holds",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "partial cancellation rejects cancelling zero tickets",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "partial cancellation rejects negative and fractional counts",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "partial cancellation rejects a count sent as a string",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "partial cancellation allows a second partial cancel up to what is left",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "partial cancellation rejects a second cancel that asks for more than what is left",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "partial cancellation never returns more seats than were booked, even when two partial cancels run at once",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "partial cancellation keeps the price per ticket the same after a partial cancel",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "Cross-route rules removes an event's bookings when an admin deletes the event",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "Cross-route rules does not show a deleted event's bookings in My Bookings",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "Cross-route rules does not let a user book an event that an admin has deleted",
+            "status": "passed",
+            "error": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "file": "tests/events.test.js",
+        "status": "passed",
+        "durationMs": 8630,
+        "exitCode": 0,
+        "testCases": 43,
+        "passed": 43,
+        "failed": 0,
+        "skipped": 0,
+        "tests": [
+          {
+            "name": "POST /api/events returns 401 when no token is sent",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/events returns 403 for a logged-in user who is not an admin",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/events creates an event for an admin and generates a 7-character event code",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/events ignores an eventCode sent by the client",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/events returns 400 when name is missing",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/events returns 400 when dateTime is in the past",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/events returns 400 for a negative ticket price",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/events returns 400 for a fractional number of seats",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "GET /api/events returns only upcoming events, soonest first",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "GET /api/events returns 401 without a token",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "GET /api/events/search matches name ignoring case and returns only upcoming events",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "GET /api/events/search matches venue",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "GET /api/events/search matches category regardless of case",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "GET /api/events/search filters by price range",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "GET /api/events/search filters by date range",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "GET /api/events/search treats regex characters in the name as plain text",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "GET /api/events/search returns 400 when a text filter is sent twice",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "GET /api/events/search returns 400 when minPrice is greater than maxPrice",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "GET /api/events/search returns 400 for an invalid date",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "GET /api/events/admin returns 403 for a non-admin user",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "GET /api/events/admin lists upcoming events by default",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "GET /api/events/admin lists completed events when status=completed",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "GET /api/events/by-code/:eventCode returns 404 for a code that does not exist",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "GET /api/events/by-code/:eventCode returns the event with myTickets 0 when the user has no bookings",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "GET /api/events/by-code/:eventCode accepts the code in lowercase and counts only the user's confirmed tickets",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "PUT /api/events/:id returns 403 for a non-admin user",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "PUT /api/events/:id returns 400 when the event code is missing",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "PUT /api/events/:id returns 400 when the event code does not match",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "PUT /api/events/:id updates the sent fields and ignores seatsAvailable",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "PUT /api/events/:id returns 400 when the event has already started",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "DELETE /api/events/:id returns 400 when the eventCode query is missing",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "DELETE /api/events/:id returns 403 for a non-admin user",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "DELETE /api/events/:id deletes the event and its bookings",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/events/:id/add-seats returns 403 for a non-admin user",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/events/:id/add-seats returns 400 when seats is zero",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/events/:id/add-seats returns 400 when the event code does not match",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/events/:id/add-seats adds seats to the event",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/events/:id/add-seats returns 400 when the event has already started",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/events/:id/book books tickets, reduces seats and stores the total price",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/events/:id/book returns 400 when tickets exceed the seats left and leaves seats unchanged",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/events/:id/book returns 400 when the event is sold out",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/events/:id/book returns 400 when the event has already started",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "POST /api/events/:id/book returns 400 for zero or fractional tickets",
+            "status": "passed",
+            "error": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "file": "tests/seatStream.test.js",
+        "status": "passed",
+        "durationMs": 5061,
+        "exitCode": 0,
+        "testCases": 9,
+        "passed": 9,
+        "failed": 0,
+        "skipped": 0,
+        "tests": [
+          {
+            "name": "seat count stream rejects a stream without a valid token",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "seat count stream returns 404 for an event code that does not exist",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "seat count stream sends the current seat count as soon as a user connects",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "seat count stream pushes the new count to user2 when user1 books tickets",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "seat count stream pushes the restored count to user2 when user1 cancels",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "seat count stream pushes the new count when an admin adds seats",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "seat count stream tells viewers when the admin deletes the event",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "seat count stream sends nothing new when a booking is rejected",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "seat count stream only sends updates for the event being watched",
+            "status": "passed",
+            "error": null
+          }
+        ],
+        "error": null
+      }
+    ]
+  },
+  "frontend": {
+    "folder": "frontend/src/tests",
+    "testFiles": 6,
+    "testCases": 36,
+    "passed": 36,
+    "failed": 0,
+    "skipped": 0,
+    "filesWithErrors": 0,
+    "files": [
+      {
+        "file": "src/tests/adminEventPage.test.jsx",
+        "status": "passed",
+        "durationMs": 4723,
+        "exitCode": 0,
+        "testCases": 5,
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0,
+        "tests": [
+          {
+            "name": "loads the event by its code and shows its details",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "shows Completed for an event whose start time has passed",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "the Edit link opens the edit page for this event",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "Back to events returns to the admin list",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "shows the confirmation warning before deleting",
+            "status": "passed",
+            "error": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "file": "src/tests/adminHome.test.jsx",
+        "status": "passed",
+        "durationMs": 4658,
+        "exitCode": 0,
+        "testCases": 4,
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0,
+        "tests": [
+          {
+            "name": "loads upcoming events by default and shows them",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "choosing completed events requests status=completed",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "the Create event link points to the new event form",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "each event card links to its admin page",
+            "status": "passed",
+            "error": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "file": "src/tests/eventForm.test.jsx",
+        "status": "passed",
+        "durationMs": 4927,
+        "exitCode": 0,
+        "testCases": 11,
+        "passed": 11,
+        "failed": 0,
+        "skipped": 0,
+        "tests": [
+          {
+            "name": "create event shows an empty form under the Create event title",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "create event posts the new event and returns to the admin list",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "create event does not post when the seats field is empty",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "create event does not post when the ticket price is negative",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "create event shows the server error message when saving fails",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "create event Back returns to the admin list without saving",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "edit event prefills the form from the event",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "edit event does not show the seats field when editing",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "edit event puts the changes with the event code and returns to the event page",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "edit event disables the fields and shows a note for an event that has started",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "edit event Back returns to the event page without saving",
+            "status": "passed",
+            "error": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "file": "src/tests/home.test.jsx",
+        "status": "passed",
+        "durationMs": 5062,
+        "exitCode": 0,
+        "testCases": 4,
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0,
+        "tests": [
+          {
+            "name": "shows the upcoming events returned by the API",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "shows a message when there are no events",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "shows the API error message when loading fails",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "Previous is disabled on page 1, and Next loads page 2",
+            "status": "passed",
+            "error": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "file": "src/tests/profile.test.jsx",
+        "status": "passed",
+        "durationMs": 4716,
+        "exitCode": 0,
+        "testCases": 5,
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0,
+        "tests": [
+          {
+            "name": "shows the logged-in user's username, email and role",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "shows each booked event as an event card",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "shows tickets, total and status for each booking",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "shows a booking that has no event without crashing",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "shows the API error message when the profile cannot load",
+            "status": "passed",
+            "error": null
+          }
+        ],
+        "error": null
+      },
+      {
+        "file": "src/tests/search.test.jsx",
+        "status": "passed",
+        "durationMs": 5040,
+        "exitCode": 0,
+        "testCases": 7,
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0,
+        "tests": [
+          {
+            "name": "loads all upcoming events on first visit with only the page param",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "shows how many events were found",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "sends the typed filters as query params when Search is clicked",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "turns the chosen dates into whole IST days",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "leaves out blank filters",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "Clear empties the form and searches again with no filters",
+            "status": "passed",
+            "error": null
+          },
+          {
+            "name": "shows the API error message when the search fails",
+            "status": "passed",
+            "error": null
+          }
+        ],
+        "error": null
+      }
+    ]
+  },
+  "total": {
+    "testFiles": 10,
+    "testCases": 177,
+    "passed": 177,
+    "failed": 0,
+    "skipped": 0,
+    "filesWithErrors": 0
+  }
+}
