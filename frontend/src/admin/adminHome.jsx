@@ -53,7 +53,7 @@ export default function AdminHome() {
             <header className="admin-home-header">
                 <h1>Events</h1>
                 <Link to="/admin/events/new" className="admin-home-create">
-                    Create event
+                    + Create event
                 </Link>
             </header>
 

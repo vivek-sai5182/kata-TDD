@@ -1,5 +1,6 @@
 .app-shell {
     min-height: 100vh;
+    background: #f6f4ef;
 }
 
 .app-shell.with-nav {
@@ -9,6 +10,7 @@
 .app-main {
     flex: 1;
     min-width: 0;
+    background: #f6f4ef;
 }
 
 .navbar {
@@ -16,52 +18,69 @@
     top: 0;
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    width: 220px;
+    gap: 6px;
+    width: 230px;
     height: 100vh;
     flex-shrink: 0;
     box-sizing: border-box;
-    padding: 20px 12px;
-    background: #0f172a;
-    color: #e2e8f0;
+    padding: 24px 14px;
+    background: linear-gradient(180deg, #1e1b4b 0%, #17153b 100%);
+    color: #f8fafc;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
 .navbar-title {
-    margin: 0 0 16px 8px;
-    font-size: 18px;
+    margin: 0 0 20px 10px;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #ffffff;
 }
 
 .navbar-link {
-    padding: 10px 12px;
-    border-radius: 8px;
-    color: #cbd5e1;
+    padding: 11px 14px;
+    border-radius: 12px;
+    color: #c7d2fe;
+    font-size: 14.5px;
+    font-weight: 600;
     text-decoration: none;
+    transition: background 0.18s ease, color 0.18s ease, transform 0.15s ease;
 }
 
 .navbar-link:hover {
-    background: #1e293b;
-    color: #fff;
+    background: rgba(255, 255, 255, 0.09);
+    color: #ffffff;
 }
 
 .navbar-link.active {
-    background: #4f46e5;
-    color: #fff;
+    background: linear-gradient(135deg, #4f46e5, #e11d48);
+    color: #ffffff;
+    font-weight: 700;
+    box-shadow: 0 6px 16px rgba(225, 29, 72, 0.3);
 }
 
 .navbar-logout {
     margin-top: auto;
-    padding: 10px 12px;
-    border: none;
-    border-radius: 8px;
-    background: #334155;
-    color: #fff;
+    padding: 11px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.07);
+    color: #f1f5f9;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
     text-align: left;
     cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease;
 }
 
 .navbar-logout:hover {
-    background: #475569;
+    background: rgba(225, 29, 72, 0.22);
+    border-color: rgba(225, 29, 72, 0.5);
+    color: #ffffff;
 }
+
 .logout-overlay {
     position: fixed;
     inset: 0;
@@ -69,46 +88,65 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(15, 23, 42, 0.5);
+    padding: 16px;
+    background: rgba(24, 24, 27, 0.55);
+    backdrop-filter: blur(4px);
 }
 
 .logout-popup {
-    width: min(320px, 90vw);
-    padding: 20px;
-    border-radius: 12px;
-    background: #fff;
-    color: #0f172a;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    width: min(340px, 90vw);
+    padding: 24px;
+    border: 1px solid #e4dfd5;
+    border-radius: 20px;
+    background: #ffffff;
+    color: #18181b;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    box-shadow: 0 24px 54px rgba(24, 24, 27, 0.28);
 }
 
 .logout-popup h3 {
-    margin: 0 0 16px;
+    margin: 0 0 18px;
     font-size: 18px;
+    font-weight: 800;
+    color: #1e1b4b;
 }
 
 .logout-actions {
     display: flex;
     justify-content: flex-end;
-    gap: 8px;
+    gap: 10px;
 }
 
 .logout-actions button {
-    padding: 8px 14px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
+    padding: 9px 16px;
+    border: 1px solid #e4dfd5;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
     cursor: pointer;
 }
 
 .logout-cancel {
-    background: #fff;
-    color: #0f172a;
+    background: #fafaf9;
+    color: #18181b;
+}
+
+.logout-cancel:hover {
+    border-color: #3730a3;
+    color: #3730a3;
 }
 
 .logout-confirm {
-    background: #dc2626;
-    border-color: #dc2626;
-    color: #fff;
+    background: #e11d48;
+    border-color: #e11d48;
+    color: #ffffff;
 }
+
+.logout-confirm:hover {
+    background: #be123c;
+}
+
 @media (max-width: 768px) {
     .app-shell.with-nav {
         flex-direction: column;
@@ -119,16 +157,27 @@
         flex-direction: row;
         flex-wrap: wrap;
         align-items: center;
+        gap: 6px;
         width: 100%;
         height: auto;
         padding: 12px 16px;
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     .navbar-title {
         margin: 0 12px 0 0;
+        font-size: 17px;
+    }
+
+    .navbar-link {
+        padding: 8px 12px;
+        font-size: 13.5px;
     }
 
     .navbar-logout {
         margin: 0 0 0 auto;
+        padding: 8px 12px;
+        font-size: 13px;
     }
 }

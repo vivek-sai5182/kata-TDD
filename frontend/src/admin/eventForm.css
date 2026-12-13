@@ -1,85 +1,115 @@
 .admin-edit-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     margin-bottom: 20px;
+    padding: 9px 18px;
+    border: 1px solid var(--border, #e4dfd5);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--accent, #3730a3);
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.admin-edit-back:hover {
+    background: #ffffff;
+    border-color: #a5b4fc;
 }
 
 .admin-edit-form {
     box-sizing: border-box;
     width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    padding: 28px;
-    border: 1px solid var(--border, #e2e8f0);
-    border-radius: 18px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 22px;
+    padding: 32px;
+    border: 1px solid var(--border, #e4dfd5);
+    border-top: 5px solid #3730a3;
+    border-radius: 22px;
     background: var(--surface, #ffffff);
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.06);
+    box-shadow: 0 2px 6px rgba(24, 24, 27, 0.04), 0 12px 32px rgba(30, 27, 75, 0.07);
+}
+
+/* Make the first field (Event Name) span full width on desktop */
+.admin-edit-form > label:first-of-type {
+    grid-column: 1 / -1;
 }
 
 .admin-edit-form label {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    font-size: 12px;
-    font-weight: 700;
+    gap: 7px;
+    font-size: 11.5px;
+    font-weight: 800;
     letter-spacing: 0.05em;
     text-transform: uppercase;
-    color: var(--muted, #64748b);
+    color: var(--muted, #57534e);
 }
 
 .admin-edit-form input {
     padding: 12px 14px;
-    border: 1px solid var(--border, #e2e8f0);
+    border: 1px solid var(--border, #e4dfd5);
     border-radius: 12px;
-    background: #f8fafc;
+    background: #fafaf9;
     font: inherit;
-    font-size: 16px;
-    font-weight: 500;
+    font-size: 15.5px;
+    font-weight: 600;
     letter-spacing: normal;
     text-transform: none;
-    color: var(--ink, #0f172a);
+    color: var(--ink, #18181b);
     transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 .admin-edit-form input:focus {
     outline: none;
-    border-color: var(--accent, #4f46e5);
+    border-color: var(--accent, #3730a3);
     background: #ffffff;
-    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15);
+    box-shadow: 0 0 0 4px rgba(55, 48, 163, 0.14);
 }
 
 .admin-edit-form input:disabled {
-    color: var(--muted, #64748b);
-    background: #f1f5f9;
+    color: var(--muted, #57534e);
+    background: #f5f5f4;
+    border-style: dashed;
     cursor: not-allowed;
 }
 
 .admin-edit-form input::placeholder {
-    color: #94a3b8;
+    color: #a8a29e;
+    font-weight: 400;
 }
 
 /* Error shown under the fields */
 .admin-edit-form .admin-event-error {
+    grid-column: 1 / -1;
     margin: 0;
-    padding: 12px 14px;
+    padding: 13px 16px;
     border: 1px solid #fecaca;
     border-radius: 12px;
     background: var(--danger-soft, #fef2f2);
     color: var(--danger, #b91c1c);
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 700;
 }
 
 /* Buttons */
 .admin-edit-actions {
+    grid-column: 1 / -1;
     display: flex;
     justify-content: flex-end;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 6px;
+    gap: 12px;
+    margin-top: 8px;
+    padding-top: 18px;
+    border-top: 1px dashed var(--border, #e4dfd5);
 }
 
 .admin-edit-actions button {
-    padding: 12px 24px;
+    padding: 13px 26px;
     border-radius: 999px;
     font: inherit;
     font-size: 15px;
@@ -90,14 +120,14 @@
 
 .admin-edit-actions button[type='submit'] {
     border: none;
-    background: linear-gradient(135deg, var(--accent, #4f46e5), var(--accent-2, #7c3aed));
+    background: linear-gradient(135deg, var(--accent, #3730a3), var(--accent-2, #e11d48));
     color: #ffffff;
-    box-shadow: 0 6px 18px rgba(79, 70, 229, 0.3);
+    box-shadow: 0 8px 20px rgba(225, 29, 72, 0.28);
 }
 
 .admin-edit-actions button[type='submit']:hover:not(:disabled) {
     transform: translateY(-1px);
-    box-shadow: 0 10px 24px rgba(79, 70, 229, 0.4);
+    box-shadow: 0 12px 26px rgba(225, 29, 72, 0.38);
 }
 
 .admin-edit-actions button[type='submit']:disabled {
@@ -107,37 +137,29 @@
 }
 
 .admin-edit-cancel {
-    border: 1px solid var(--border, #e2e8f0) !important;
-    background: var(--surface, #ffffff) !important;
-    color: var(--ink, #0f172a) !important;
+    border: 1px solid var(--border, #e4dfd5) !important;
+    background: #fafaf9 !important;
+    color: var(--ink, #18181b) !important;
     box-shadow: none !important;
 }
 
 .admin-edit-cancel:hover {
-    border-color: var(--accent, #4f46e5) !important;
-    color: var(--accent, #4f46e5) !important;
-}
-
-/* Back button at the top of the page */
-.admin-edit-back {
-    padding: 9px 18px;
-    border-radius: 999px;
-    font: inherit;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
+    border-color: var(--accent, #3730a3) !important;
+    color: var(--accent, #3730a3) !important;
+    background: #ffffff !important;
 }
 
 .admin-edit-form button:focus-visible,
 .admin-edit-actions button:focus-visible,
 .admin-edit-back:focus-visible,
 .admin-edit-form input:focus-visible {
-    outline: 3px solid #a5b4fc;
+    outline: 3px solid #818cf8;
     outline-offset: 2px;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 640px) {
     .admin-edit-form {
+        grid-template-columns: 1fr;
         padding: 20px;
     }
 

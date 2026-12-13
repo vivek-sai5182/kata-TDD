@@ -1,34 +1,70 @@
 .event-card {
+    position: relative;
     box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: 20px;
-    border: 1px solid var(--border, #e2e8f0);
-    border-radius: 16px;
-    background: var(--surface, #ffffff);
-    color: var(--ink, #0f172a);
+    display: grid;
+    grid-template-columns: 1fr 170px;
+    grid-template-rows: auto auto auto;
+    grid-template-areas:
+        "title stub"
+        "date  stub"
+        "venue stub";
+    column-gap: 24px;
+    row-gap: 8px;
+    align-items: center;
+    min-height: 156px;
+    padding: 24px 24px 24px 28px;
+    border: 1px solid #e4dfd5;
+    border-left: 6px solid #3730a3;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #ffffff 0%, #fcfbf8 100%);
+    color: #18181b;
     text-decoration: none;
     font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 16px rgba(15, 23, 42, 0.05);
-    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    box-shadow: 0 2px 6px rgba(24, 24, 27, 0.04), 0 10px 26px rgba(30, 27, 75, 0.06);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    overflow: hidden;
+}
+
+/* Ticket stub notch cutouts on the perforated seam */
+.event-card::before,
+.event-card::after {
+    content: "";
+    position: absolute;
+    right: 174px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #f6f4ef;
+    border: 1px solid #e4dfd5;
+    z-index: 2;
+}
+
+.event-card::before {
+    top: -10px;
+}
+
+.event-card::after {
+    bottom: -10px;
 }
 
 a.event-card:hover,
 button.event-card:hover {
-    transform: translateY(-3px);
-    border-color: #c7d2fe;
-    box-shadow: 0 12px 30px rgba(79, 70, 229, 0.15);
+    transform: translateY(-4px);
+    border-color: #a5b4fc;
+    border-left-color: #e11d48;
+    box-shadow: 0 16px 36px rgba(30, 27, 75, 0.14);
 }
 
 button.event-card {
+    width: 100%;
     font: inherit;
     text-align: left;
     cursor: pointer;
 }
 
 .event-card-completed {
-    opacity: 0.7;
+    opacity: 0.72;
+    border-left-color: #78716c;
 }
 
 .event-card-static {
@@ -36,52 +72,97 @@ button.event-card {
 }
 
 .event-card-name {
+    grid-area: title;
     margin: 0;
-    font-size: 18px;
-    font-weight: 700;
-    line-height: 1.3;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+    color: #18181b;
 }
 
 .event-card-date {
-    margin: 0;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--accent, #4f46e5);
+    grid-area: date;
+    margin: 2px 0 0;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #3730a3;
 }
 
 .event-card-venue {
+    grid-area: venue;
     margin: 0;
     font-size: 14px;
-    color: var(--muted, #64748b);
+    font-weight: 500;
+    color: #57534e;
 }
 
+/* Right-hand ticket stub */
 .event-card-footer {
+    grid-area: stub;
+    align-self: stretch;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    margin-top: auto;
-    padding-top: 14px;
-    border-top: 1px dashed var(--border, #e2e8f0);
+    justify-content: center;
+    gap: 12px;
+    padding-left: 20px;
+    border-left: 2px dashed #d6d0c4;
+    text-align: center;
 }
 
 .event-card-category {
-    padding: 4px 10px;
+    padding: 5px 12px;
     border-radius: 999px;
-    background: var(--accent-soft, #eef2ff);
-    color: var(--accent, #4f46e5);
-    font-size: 12px;
-    font-weight: 600;
-    text-transform: capitalize;
+    background: #eef2ff;
+    color: #3730a3;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
 }
 
 .event-card-price {
-    font-size: 16px;
-    font-weight: 800;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: #18181b;
 }
 
 .event-card:focus-visible {
-    outline: 3px solid #a5b4fc;
+    outline: 3px solid #818cf8;
     outline-offset: 2px;
+}
+
+/* Mobile / narrow screens: stack vertically with horizontal tear-line */
+@media (max-width: 640px) {
+    .event-card {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        min-height: unset;
+        padding: 20px;
+        gap: 8px;
+    }
+
+    .event-card::before,
+    .event-card::after {
+        display: none;
+    }
+
+    .event-card-footer {
+        flex-direction: row;
+        justify-content: space-between;
+        margin-top: 10px;
+        padding-left: 0;
+        padding-top: 14px;
+        border-left: none;
+        border-top: 2px dashed #d6d0c4;
+    }
+
+    .event-card-price {
+        font-size: 19px;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {

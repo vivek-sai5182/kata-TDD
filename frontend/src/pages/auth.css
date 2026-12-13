@@ -1,10 +1,10 @@
 .auth-page {
-    --ink: #0f172a;
-    --muted: #64748b;
-    --accent: #4f46e5;
-    --accent-2: #7c3aed;
+    --ink: #18181b;
+    --muted: #57534e;
+    --accent: #3730a3;
+    --accent-2: #e11d48;
     --surface: #ffffff;
-    --border: #e2e8f0;
+    --border: #e4dfd5;
     --danger: #b91c1c;
     --danger-soft: #fef2f2;
 
@@ -19,9 +19,9 @@
     font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     color: var(--ink);
     background:
-        radial-gradient(900px 500px at 100% -10%, #c7d2fe 0%, transparent 60%),
-        radial-gradient(800px 500px at -10% 110%, #fbcfe8 0%, transparent 55%),
-        #f8fafc;
+        radial-gradient(950px 500px at 100% -10%, rgba(199, 210, 254, 0.6) 0%, transparent 60%),
+        radial-gradient(800px 500px at -10% 110%, rgba(254, 215, 170, 0.5) 0%, transparent 55%),
+        #f6f4ef;
 }
 
 /* Welcome banner */
@@ -31,10 +31,10 @@
 
 .auth-banner h1 {
     margin: 0 0 8px;
-    font-size: clamp(30px, 5vw, 42px);
-    font-weight: 800;
+    font-size: clamp(30px, 5vw, 44px);
+    font-weight: 900;
     letter-spacing: -0.03em;
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    background: linear-gradient(135deg, #1e1b4b 0%, var(--accent) 55%, var(--accent-2) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -43,21 +43,23 @@
 .auth-banner p {
     margin: 0;
     font-size: 16px;
+    font-weight: 500;
     color: var(--muted);
 }
 
 /* Form card */
 .auth-card {
-    width: min(400px, 100%);
+    width: min(420px, 100%);
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
     gap: 18px;
-    padding: 32px;
+    padding: 34px;
     border: 1px solid var(--border);
-    border-radius: 20px;
+    border-top: 5px solid var(--accent);
+    border-radius: 22px;
     background: var(--surface);
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 20px 50px rgba(15, 23, 42, 0.08);
+    box-shadow: 0 2px 6px rgba(24, 24, 27, 0.04), 0 22px 52px rgba(30, 27, 75, 0.1);
 }
 
 .auth-card h1 {
@@ -65,15 +67,15 @@
     font-size: 24px;
     font-weight: 800;
     letter-spacing: -0.02em;
-    color: var(--ink);
+    color: #1e1b4b;
 }
 
 .auth-card label {
     display: flex;
     flex-direction: column;
     gap: 6px;
-    font-size: 12px;
-    font-weight: 700;
+    font-size: 11.5px;
+    font-weight: 800;
     letter-spacing: 0.05em;
     text-transform: uppercase;
     color: var(--muted);
@@ -83,7 +85,7 @@
     padding: 12px 14px;
     border: 1px solid var(--border);
     border-radius: 12px;
-    background: #f8fafc;
+    background: #fafaf9;
     font: inherit;
     font-size: 16px;
     font-weight: 500;
@@ -97,7 +99,7 @@
     outline: none;
     border-color: var(--accent);
     background: #ffffff;
-    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15);
+    box-shadow: 0 0 0 4px rgba(55, 48, 163, 0.14);
 }
 
 .auth-card button[type='submit'] {
@@ -111,13 +113,13 @@
     font-size: 16px;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 8px 22px rgba(79, 70, 229, 0.3);
+    box-shadow: 0 8px 22px rgba(225, 29, 72, 0.28);
     transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
 }
 
 .auth-card button[type='submit']:hover:not(:disabled) {
     transform: translateY(-1px);
-    box-shadow: 0 12px 28px rgba(79, 70, 229, 0.4);
+    box-shadow: 0 12px 28px rgba(225, 29, 72, 0.38);
 }
 
 .auth-card button[type='submit']:disabled {
@@ -151,13 +153,14 @@
 }
 
 .auth-switch a:hover {
+    color: var(--accent-2);
     text-decoration: underline;
 }
 
 .auth-card input:focus-visible,
 .auth-card button:focus-visible,
 .auth-switch a:focus-visible {
-    outline: 3px solid #a5b4fc;
+    outline: 3px solid #818cf8;
     outline-offset: 2px;
 }
 
